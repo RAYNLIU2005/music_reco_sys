@@ -1,0 +1,27 @@
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/reco_sys \
+    JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+    PYSPARK_PYTHON=python3 \
+    PYSPARK_DRIVER_PYTHON=python3
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-online.txt /app/requirements-online.txt
+RUN python -m pip install --no-cache-dir -r /app/requirements-online.txt
+
+COPY scripts /app/scripts
+COPY scheduler /app/scheduler
+
+COPY reco_sys /app/reco_sys
+COPY tests /app/tests
+
+WORKDIR /app/reco_sys
+
+CMD ["spark-submit", "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1", "online/online_update.py"]

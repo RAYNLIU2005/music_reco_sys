@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+message UserRequest {
+    string user_id = 1;
+    string style_id = 2;
+    int32 song_num = 3;
+    int64 time_stamp = 4;
+}
+
+message Song {
+    int64 song_id = 1;
+    string click = 2;
+    string collect = 3;
+    string share = 4;
+    string play = 5;
+}
+
+message Track {
+    string exposure = 1;
+    repeated Song recommends = 2;
+    int64 time_stamp = 3;
+}
+
+service UserRecommend {
+    rpc user_recommend(UserRequest) returns (Track) {}
+}

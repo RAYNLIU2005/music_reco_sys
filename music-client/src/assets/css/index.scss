@@ -1,0 +1,103 @@
+@import "./var.scss";
+@import "./global.scss";
+
+html,
+body,
+div,
+span,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+hr,
+img,
+a,
+form,
+label,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header {
+  padding: 0;
+  margin: 0;
+}
+
+html, body, #app {
+  height: 100%;
+}
+
+ul,
+li {
+  list-style: none;
+  display: inline-block;
+}
+
+.pagination {
+  width: 100%;
+  @include layout(center);
+  transform: translateY(0px);
+}
+
+
+@media screen and (min-width: $sm) {
+  .play-list-container {
+    display: flex;
+    margin: 0 8% 30px 8%;
+
+  }
+  .content-left {
+    width: 65%;
+    padding-bottom: 1%;
+    box-shadow: $box-shadow;
+    box-sizing: border-box;
+  }
+  .content-right {
+    width: 35%;
+    padding-bottom: 1%;
+    margin-left: 70px;
+    box-shadow: $box-shadow;
+    box-sizing: border-box;
+  }
+  .content-rank-item {
+    width: 33%;
+    padding-bottom: 1%;
+    margin-left: 70px;
+    box-shadow: $box-shadow;
+    box-sizing: border-box;
+  }
+  .sheet-content-left {
+    width: 70%;
+    // box-shadow: $box-shadow;
+    // box-sizing: border-box;
+  }
+  .sheet-content-right {
+    width: 25%;
+    margin-left: 20px;
+    // box-shadow: $box-shadow;
+    // box-sizing: border-box;
+  }
+}
+
+/*el*/
+.el-select-dropdown__item {
+  display: block !important;
+}

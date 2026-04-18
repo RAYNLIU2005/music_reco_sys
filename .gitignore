@@ -1,0 +1,90 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Git / local patches
+*.orig
+*.rej
+
+# Logs / runtime output
+*.log
+*.out
+*.err
+logs/
+music-server/logs/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+env/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node / frontend
+node_modules/
+dist/
+.npm/
+.pnpm-store/
+.yarn/
+.cache/
+.vite/
+coverage/
+!music-manage/dist/
+!music-manage/dist/**
+*.map
+
+# Docker / local data
+docker-data/
+*.pid
+
+# Database / dump / backup
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.tmp
+
+# Research / training artifacts
+*.ipynb
+*.tfrecords
+*.ckpt
+*.ckpt.*
+events.out.tfevents.*
+recommendation/reco_sys/server/models/ckpt/
+recommendation/reco_sys/server/models/tmp/
+
+# Media assets that are too large for source control
+music-server/song/
+
+# Optional local resource folders
+music-server/img/avatorImages/
+music-server/img/avatorPic/

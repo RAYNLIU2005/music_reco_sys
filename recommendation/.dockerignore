@@ -1,0 +1,7 @@
+.git
+__pycache__
+*.pyc
+*.pyo
+.idea
+reco_sys/offline
+reco_sys/server/*.ipynb
