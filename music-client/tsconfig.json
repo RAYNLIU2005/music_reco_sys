@@ -30,9 +30,11 @@
     ]
   },
   "include": [
+    "src/**/*.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
+    "tests/**/*.d.ts",
     "tests/**/*.ts",
     "tests/**/*.tsx"
   ],

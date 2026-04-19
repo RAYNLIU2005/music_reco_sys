@@ -1,6 +1,7 @@
 package com.example.yin.dao;
 
 import com.example.yin.domain.Consumer;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -25,7 +26,7 @@ public interface ConsumerMapper {
 
     int updateByPrimaryKey(Consumer record);
 
-    int verifyPassword(String username, String password);
+    int verifyPassword(@Param("username") String username, @Param("password") String password);
 
     int existUsername(String username);
 
@@ -45,6 +46,6 @@ public interface ConsumerMapper {
 
     List<Consumer> userOfId(Integer id);
 
-    List<Consumer> loginStatus(String username);
+    List<Consumer> loginStatus(@Param("username") String username);
 
 }

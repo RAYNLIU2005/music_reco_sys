@@ -20,10 +20,12 @@
 
 <script lang="ts">
 import { defineComponent, getCurrentInstance, toRefs } from "vue";
+import type { PropType } from "vue";
 import YinIcon from "@/components/layouts/YinIcon.vue";
 import mixin from "@/mixins/mixin";
 import { Icon } from "@/enums";
 import { HttpManager } from "@/api";
+import type { PlayListItem } from "@/types/view-models";
 
 export default defineComponent({
   components: {
@@ -31,16 +33,19 @@ export default defineComponent({
   },
   props: {
     title: String,
-    playList: Array,
+    playList: {
+      type: Array as PropType<PlayListItem[]>,
+      default: () => [],
+    },
     path: String,
   },
   setup(props) {
-    const { proxy } = getCurrentInstance();
+    const { proxy } = getCurrentInstance()!;
     const { routerManager } = mixin();
 
     const { path } = toRefs(props);
 
-    function goAblum(item) {
+    function goAblum(item: PlayListItem) {
       proxy.$store.commit("setSongDetails", item);
       routerManager(path.value, { path: `/${path.value}/${item.id}` });
     }
@@ -61,7 +66,6 @@ export default defineComponent({
 .play-list {
   @include layout(center);
   width: 100%;
-
 
   .play-title {
     height: 60px;
@@ -100,7 +104,7 @@ export default defineComponent({
   .card-name {
     width: 100%;
     margin: 0.8rem 0rem;
-    text-overflow:ellipsis;
+    text-overflow: ellipsis;
     font-size: 14px;
     color: #333;
   }
@@ -116,9 +120,7 @@ export default defineComponent({
     font-size: 12px;
     color: #666;
   }
-
 }
-
 
 @media screen and (min-width: $sm) {
   .card-frame {
@@ -129,7 +131,7 @@ export default defineComponent({
 
 @media screen and (max-width: $sm) {
   .card-frame {
-    width:100%;
+    width: 100%;
     margin: 0.5rem 2%;
   }
 }

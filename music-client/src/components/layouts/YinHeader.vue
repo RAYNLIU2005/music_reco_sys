@@ -1,22 +1,19 @@
 <template>
   <div class="yin-header">
-    <!--图标-->
     <div class="header-logo" @click="goPage()">
       <yin-icon :icon="iconList.ERJI"></yin-icon>
       <span>{{ musicName }}</span>
     </div>
     <yin-header-nav class="yin-header-nav" :styleList="headerNavList" :activeName="activeNavName" @click="goPage"></yin-header-nav>
-    <!--搜索框-->
     <div class="header-search">
       <el-input placeholder="搜索" :prefix-icon="Search" v-model="keywords" @keyup.enter="goSearch()" />
     </div>
-    <!--设置-->
     <yin-header-nav v-if="!token" :styleList="signList" :activeName="activeNavName" @click="goPage"></yin-header-nav>
     <el-dropdown class="user-wrap" v-if="token" trigger="click">
-      <el-image class="user"  :src="attachImageUrl(userPic)" />
+      <el-image class="user" :src="attachImageUrl(userPic)" />
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item v-for="(item, index) in menuList" :key="index" @click.stop="goMenuList(item.path)">{{ item.name }}</el-dropdown-item>
+          <el-dropdown-item v-for="(item, index) in menuList" :key="index" @click.stop="goMenuList(item.path!)">{{ item.name }}</el-dropdown-item>
         </el-dropdown-menu>
       </template>
     </el-dropdown>
@@ -33,6 +30,7 @@ import YinHeaderNav from "./YinHeaderNav.vue";
 import mixin from "@/mixins/mixin";
 import { HEADERNAVLIST, SIGNLIST, MENULIST, Icon, MUSICNAME, RouterName, NavName } from "@/enums";
 import { HttpManager } from "@/api";
+import type { NavItem } from "@/types/view-models";
 
 export default defineComponent({
   components: {
@@ -40,14 +38,14 @@ export default defineComponent({
     YinHeaderNav,
   },
   setup() {
-    const { proxy } = getCurrentInstance();
+    const { proxy } = getCurrentInstance()!;
     const store = useStore();
     const { changeIndex, routerManager } = mixin();
 
     const musicName = ref(MUSICNAME);
-    const headerNavList = ref(HEADERNAVLIST); // 左侧导航栏
-    const signList = ref(SIGNLIST); // 右侧导航栏
-    const menuList = ref(MENULIST); // 用户下拉菜单项
+    const headerNavList = ref<NavItem[]>(HEADERNAVLIST);
+    const signList = ref<NavItem[]>(SIGNLIST);
+    const menuList = ref<NavItem[]>(MENULIST);
     const iconList = reactive({
       ERJI: Icon.ERJI,
     });
@@ -57,7 +55,7 @@ export default defineComponent({
     const token = computed(() => store.getters.token);
     const username = computed(() => store.getters.username);
 
-    function goPage(path, name) {
+    function goPage(path?: string, name?: string) {
       if (!path && !name) {
         changeIndex(NavName.Home);
         routerManager(RouterName.Home, { path: RouterName.Home });
@@ -67,8 +65,8 @@ export default defineComponent({
       }
     }
 
-    function goMenuList(path) {
-      if (path == RouterName.SignOut) {
+    function goMenuList(path: string) {
+      if (path === RouterName.SignOut) {
         proxy.$store.commit("setToken", false);
         changeIndex(NavName.Home);
         routerManager(RouterName.Home, { path: RouterName.Home });
@@ -76,6 +74,7 @@ export default defineComponent({
         routerManager(path, { path });
       }
     }
+
     function goSearch() {
       if (keywords.value !== "") {
         proxy.$store.commit("setSearchWord", keywords.value);
@@ -122,10 +121,12 @@ export default defineComponent({
 @media screen and (max-width: $sm) {
   .header-logo {
     margin: 0 1rem;
+
     span {
       display: none;
     }
   }
+
   .header-search {
     display: none;
   }
@@ -147,15 +148,16 @@ export default defineComponent({
   flex-wrap: nowrap;
 }
 
-/* LOGO */
 .header-logo {
   font-size: $font-size-logo;
   font-weight: bold;
   cursor: pointer;
+
   .icon {
     @include icon(1.9rem, $color-black);
     vertical-align: middle;
   }
+
   span {
     margin-left: 1rem;
   }
@@ -165,11 +167,11 @@ export default defineComponent({
   flex: 1;
 }
 
-/*搜索输入框*/
 .header-search {
   margin: 0 20px;
   width: 100%;
-  &::v-deep input {
+
+  :deep(input) {
     text-indent: 5px;
     max-width: $header-search-max-width;
     min-width: $header-search-min-width;
@@ -180,12 +182,10 @@ export default defineComponent({
   }
 }
 
-/*用户*/
 .user-wrap {
   position: relative;
   display: flex;
   align-items: center;
-
 
   .user {
     width: $header-user-width;
@@ -194,10 +194,11 @@ export default defineComponent({
     margin-right: $header-user-margin;
     cursor: pointer;
   }
-  .user-name {
-    font-size: 18px;
-    color: #333;
-    text-align: center;
-  }
+}
+
+.user-name {
+  font-size: 18px;
+  color: #333;
+  text-align: center;
 }
 </style>

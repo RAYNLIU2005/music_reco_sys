@@ -33,6 +33,7 @@
 
   .sign-btn:deep(.el-form-item__content) {
     @include layout(space-between);
+
     button {
       width: 50%;
     }

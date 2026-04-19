@@ -8,19 +8,24 @@
 
 <script lang="ts">
 import { defineComponent, getCurrentInstance } from "vue";
+import type { PropType } from "vue";
+import type { NavItem } from "@/types/view-models";
 
 export default defineComponent({
   props: {
-    styleList: Array,
+    styleList: {
+      type: Array as PropType<NavItem[]>,
+      default: () => [],
+    },
     activeName: String,
   },
   emits: ["click"],
   setup() {
-    const { proxy } = getCurrentInstance();
+    const { proxy } = getCurrentInstance()!;
 
-    function handleChangeView(item) {
+    function handleChangeView(item: NavItem) {
       proxy.$store.commit("setShowPaly", true);
-      proxy.$emit("click", item.path, item.name);
+      proxy.$emit("click", item.path ?? item.type, item.name);
     }
     return {
       handleChangeView,

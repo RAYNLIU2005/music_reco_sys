@@ -15,7 +15,6 @@ export const enum NavName {
   Interest = "兴趣爱好",
 }
 
-// 左侧导航栏
 export const HEADERNAVLIST = [
   {
     name: NavName.Home,
@@ -43,7 +42,6 @@ export const HEADERNAVLIST = [
   },
 ];
 
-// 右侧导航栏
 export const SIGNLIST = [
   {
     name: NavName.SignIn,
@@ -55,12 +53,7 @@ export const SIGNLIST = [
   },
 ];
 
-// 用户下拉菜单项
 export const MENULIST = [
-  // {
-  //   name: NavName.Personal,
-  //   path: RouterName.Personal,
-  // },
   {
     name: NavName.Setting,
     path: RouterName.Setting,

@@ -14,31 +14,23 @@
 </template>
 
 <script lang="ts" setup>
-import { getCurrentInstance,watch,ref } from "vue";
+import { computed, getCurrentInstance } from "vue";
 import YinHeader from "@/components/layouts/YinHeader.vue";
 import YinCurrentPlay from "@/components/layouts/YinCurrentPlay.vue";
 import YinPlayBar from "@/components/layouts/YinPlayBar.vue";
 import YinScrollTop from "@/components/layouts/YinScrollTop.vue";
 import YinAudio from "@/components/layouts/YinAudio.vue";
-
-const { proxy } = getCurrentInstance();
 import { useStore } from "vuex";
+
+const { proxy } = getCurrentInstance()!;
 const store = useStore();
-const showPlay = ref(false);
-const showNav = ref(true);
-
-
-watch(() => store.getters.showPlay, (newValue, oldValue) => {
-      showPlay.value = newValue;
-      }, {deep: true});
-
-watch(() => store.getters.showNav, (newValue, oldValue) => {
-      showNav.value = newValue;
-      }, {deep: true});
 
 if (sessionStorage.getItem("dataStore")) {
-  proxy.$store.replaceState(Object.assign({}, proxy.$store.state, JSON.parse(sessionStorage.getItem("dataStore"))));
+  proxy.$store.replaceState(Object.assign({}, proxy.$store.state, JSON.parse(sessionStorage.getItem("dataStore")!)));
 }
+
+const showPlay = computed(() => store.getters.showPlay);
+const showNav = computed(() => store.getters.showNav);
 
 window.addEventListener("beforeunload", () => {
   sessionStorage.setItem("dataStore", JSON.stringify(proxy.$store.state));

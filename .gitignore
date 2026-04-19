@@ -61,6 +61,9 @@ coverage/
 !music-manage/dist/
 !music-manage/dist/**
 *.map
+!music-manage/dist/**/*.js
+!music-manage/dist/**/*.css
+!music-manage/dist/**/*.html
 
 # Docker / local data
 docker-data/
@@ -88,3 +91,7 @@ music-server/song/
 # Optional local resource folders
 music-server/img/avatorImages/
 music-server/img/avatorPic/
+
+# Local generated artifacts
+screen_inc/
+music_client

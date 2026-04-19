@@ -11,7 +11,7 @@
   </sql>
 
   <select id="verifyPassword" resultType="java.lang.Integer">
-    SELECT count(*) FROM admin where name = #{username, jdbcType=VARCHAR} and password = #{password, jdbcType=VARCHAR}
+    SELECT count(*) FROM admin where name = #{name, jdbcType=VARCHAR} and password = #{password, jdbcType=VARCHAR}
   </select>
 
   <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
